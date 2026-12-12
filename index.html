@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sashka (Shashka) — Barcha Ekranlarga Moslashuvchan Stol O'yini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="top-header">
+      <div class="brand-box">
+        <div class="brand-logo" aria-hidden="true">♟️</div>
+        <div class="brand-text">
+          <h1>SASHKA (SHASHKA) O'YINI</h1>
+          <p class="subtitle">Barcha ekranlarga mos • 2 Kishi (1v1) va Kompyuter • Majburiy urish va Dama (👑)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="mode-switch" role="group" aria-label="O'yin rejimi">
+          <button id="modePvpBtn" class="mode-btn active" type="button">👥 2 Kishi (1v1)</button>
+          <button id="modeAiBtn" class="mode-btn" type="button">🤖 Kompyuter</button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="soundBtn" class="btn-ghost" type="button">🔊 Ovoz: Yoqiq</button>
+          <button id="restartBtn" class="btn-primary" type="button">↻ Qayta boshlash</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Asosiy 8x8 Shashka taxtasi -->
+      <section class="board-section">
+        <div class="turn-banner">
+          <div class="turn-status">
+            <span id="turnDot" class="turn-dot white-turn" aria-hidden="true"></span>
+            <span id="turnText">Oq donalar navbati</span>
+          </div>
+          <span id="ruleHint" class="rule-hint">Donani tanlang va yorqin katakka yuring</span>
+        </div>
+
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="8 ga 8 shashka taxtasi"></div>
+        </div>
+      </section>
+
+      <!-- Yon panel: Hisob, qoidalar va yurishlar tarixi -->
+      <aside class="sidebar">
+        <section class="panel score-panel">
+          <h2>Hisob va Donolar</h2>
+          <div class="score-cards">
+            <div class="score-card white-card">
+              <div class="score-title">
+                <span class="mini-piece white-piece" aria-hidden="true"></span>
+                <span>Oqlar (Siz)</span>
+              </div>
+              <div class="score-metrics">
+                <div>
+                  <span class="metric-label">Qolgan</span>
+                  <strong id="whiteRemaining">12</strong>
+                </div>
+                <div>
+                  <span class="metric-label">Urilgan qora</span>
+                  <strong id="whiteCaptured">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="score-card black-card">
+              <div class="score-title">
+                <span class="mini-piece black-piece" aria-hidden="true"></span>
+                <span id="blackLabel">Qoralar</span>
+              </div>
+              <div class="score-metrics">
+                <div>
+                  <span class="metric-label">Qolgan</span>
+                  <strong id="blackRemaining">12</strong>
+                </div>
+                <div>
+                  <span class="metric-label">Urilgan oq</span>
+                  <strong id="blackCaptured">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel rules-panel">
+          <h2>Asosiy Qoidalar</h2>
+          <ul class="rules-list">
+            <li>Donolar faqat qorong'i diagonal kataklar bo'ylab yuradi.</li>
+            <li>Raqib donasini urish imkoni bo'lsa, <strong>majburiy urish</strong> amal qiladi.</li>
+            <li>Ketma-ket urish imkoni davom etsa, o'sha dona bilan urishni davom ettiring.</li>
+            <li>Oxirgi qatorga yetgan dona <strong>Dama (👑)</strong> ga aylanadi va oldinga-orqaga diagonal yura oladi.</li>
+          </ul>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="history-head">
+            <h2>Yurishlar Tarixi</h2>
+            <span id="moveCountBadge" class="badge">0 yurish</span>
+          </div>
+          <ol id="moveHistory" class="move-history">
+            <li class="empty-history">Hali yurish qilinmadi.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- G'alaba / Yakuniy oyna -->
+  <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div id="modalIcon" class="modal-icon" aria-hidden="true">🏆</div>
+      <h2 id="modalTitle">O'yin tugadi!</h2>
+      <p id="modalMessage">G'olib aniqlandi.</p>
+      <div class="modal-actions">
+        <button id="modalRestartBtn" class="btn-primary" type="button">Yana o'ynash</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
